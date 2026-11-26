@@ -1,7 +1,9 @@
 fields {
     required {
         zonaHoraria     = String
-        hora            = String
+        horaInicio      = String    // primera ejecución del día (HH:mm)
+        horaFin         = String    // última ejecución del día (HH:mm, mismo minuto que horaInicio)
+        intervaloHoras  = Integer   // cada cuántas horas entre horaInicio y horaFin
         timeoutSegundos = Integer
         codigosOk       = List
         estadoSiFalla   = String

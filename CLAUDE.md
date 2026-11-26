@@ -233,12 +233,15 @@ en cada una de las **4 rutas específicas** y enviar **un correo** con `OK` / `E
 
 ## 5C. Pipeline 4 – `consultar-servicios`
 
-**Objetivo:** una vez al día, a `hora` (en `zonaHoraria`), ejecutar cada consulta (REST o SOAP, las que antes se lanzaban desde un proyecto
+**Objetivo:** todos los días, **cada `intervaloHoras` desde `horaInicio` hasta `horaFin`** (hoy 09:30 → 18:30 cada hora = 10
+ejecuciones, en `zonaHoraria`), ejecutar cada consulta (REST o SOAP, las que antes se lanzaban desde un proyecto
 de SoapUI) y comprobar que responda con un código de `codigosOk` (hoy `[200]`). **Un correo siempre**, con el resultado de cada una.
 
 - **Sin SoapUI en el nodo:** los datos de cada request se copian del proyecto SoapUI a la config (`url` = `<con:originalUri>`, `metodo`,
   `headers`, `body`). El nodo solo necesita `curl`. SOAP = `POST` con `Content-Type: text/xml` y header `SOAPAction`.
-- **Config (`consultas_servicios`):** `zonaHoraria`, `hora`, `timeoutSegundos`, `codigosOk`, `estadoSiFalla`, `consultas` (lista de
+- **Cron (`programar_consultas()`):** `M H1-H2[/N] * * *` con `TZ=zonaHoraria` (hoy `30 9-18 * * *`). Valida `HH:mm`, que inicio y fin
+  tengan el **mismo minuto** e inicio ≤ fin; el log lista las horas programadas. Cada ejecución envía su correo.
+- **Config (`consultas_servicios`):** `zonaHoraria`, `horaInicio`, `horaFin`, `intervaloHoras`, `timeoutSegundos`, `codigosOk`, `estadoSiFalla`, `consultas` (lista de
   `[nombre, url, metodo]`; opcionales `headers` (mapa), `body`, `auth`, `token` o `credencial`, `codigosOk`, `proxy`); opcionales generales
   `credencialTokens`, `proxy`, `credencialProxy`. Hoy hay 3 consultas de ejemplo (`Consentimiento CF_VIDA`, `Generales`, `VIDA`); serán las
   6 del TestCase `SIC` del proyecto SoapUI `SICS`.
@@ -265,7 +268,7 @@ de SoapUI) y comprobar que responda con un código de `codigosOk` (hoy `[200]`).
   Auth: perfil OAuth 2.0 `GENERALES` con token **pegado a mano** (`ENTERED_MANUALLY`, en el header) → `auth: 'bearer'` con credencial
   *Secret text* `token-oauth-generales`. Si el token expira, Jenkins no puede renovarlo solo (el flujo es *Authorization Code*, interactivo):
   habría que actualizar la credencial o, si el proveedor lo permite, obtenerlo con *client credentials* antes de las consultas.
-- Pendiente: URLs reales (`AJUSTAR`), la `hora`, crear la credencial en Jenkins y confirmar cuánto dura el token.
+- Pendiente: URLs reales (`AJUSTAR`), crear la credencial en Jenkins y confirmar cuánto dura el token.
 
 ## 6. Decisiones tomadas y supuestos
 

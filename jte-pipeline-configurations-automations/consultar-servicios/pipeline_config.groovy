@@ -15,7 +15,9 @@ keywords {
 libraries {
     consultas_servicios {
         zonaHoraria     = 'America/Santiago'   // hora del cron y fecha del correo en hora de Chile
-        hora            = '08:00'              // AJUSTAR: ejecución diaria (HH:mm en zonaHoraria)
+        horaInicio      = '09:30'              // primera ejecución del día (HH:mm en zonaHoraria)
+        horaFin         = '18:30'              // última ejecución del día (mismo minuto que horaInicio)
+        intervaloHoras  = 1                    // cada hora: 09:30, 10:30, ..., 18:30 (10 ejecuciones, todos los días)
         timeoutSegundos = 30                   // tiempo máximo de respuesta por consulta
         codigosOk       = [200]                // códigos HTTP que cuentan como OK
         estadoSiFalla   = 'SUCCESS'            // SUCCESS, UNSTABLE o FAILURE
